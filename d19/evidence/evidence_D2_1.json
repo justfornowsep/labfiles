@@ -1,0 +1,21 @@
+{
+  "ticket": "PRD-INC-201",
+  "participant": "Shankar Kiran V",
+  "stackTraceAnalysis": {
+    "outermostException": "org.springframework.web.util.NestedServletException",
+    "rootCauseException": "java.lang.NullPointerException",
+    "rootCauseMessage": "Cannot invoke \"com.ecommerce.customer.CustomerProfile.getTier()\" because \"<local4>\" is null",
+    "exceptionChainDepth": 2,
+    "firstApplicationFrame": {
+      "class": "com.ecommerce.customer.CustomerProfileService",
+      "method": "calculateDiscount",
+      "file": "CustomerProfileService.java",
+      "line": 19
+    }
+  },
+  "triggerCondition": "A discount calculation request (GET /api/customers/{id}/discount) for a customer ID with no matching CustomerProfile (such as CUST-999), leaving the profile reference null when calling getTier().",
+  "fix": {
+    "fileChanged": "CustomerProfileService.java",
+    "strategy": "Check for a null CustomerProfile before calling getTier() and return a safe default discount or throw an explicit domain/not-found exception instead."
+  }
+}

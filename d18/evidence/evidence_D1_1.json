@@ -1,0 +1,17 @@
+{
+  "ticket": "PRD-INC-101",
+  "participant": "Shankar Kiran V",
+  "gitInvestigation": {
+    "breakingCommitHash": "dab4d48",
+    "author": "Alex Mercer",
+    "authorEmail": "alex.mercer@retailcorp.internal",
+    "introducedInTag": "v1.1.1-hotfix",
+    "offendingFile": "OrderCalculator.py",
+    "offendingLine": "margin_factor = subtotal / (subtotal - 10000)"
+  },
+  "rootCause": "The hotfix calculates margin_factor by dividing subtotal by (subtotal - 10000). When subtotal is exactly $10,000, the denominator becomes zero, causing a ZeroDivisionError and crashing the order calculation.",
+  "remediation": {
+    "strategy": "revert",
+    "reason": "Reverting the faulty hotfix is the safest immediate production remediation because it restores the previously working v1.1.0 calculation logic and removes the division-by-zero defect. A corrected implementation can then be developed, tested, and deployed through the standard release process."
+  }
+}
